@@ -63,13 +63,14 @@ if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,ok)}else{ok()}}
 
 def head(title, desc, path, noindex=False):
     url = "https://plugins.trusterity.app" + path
+    img = "og-finance.jpg" if "finance" in path else "og-family.jpg" if "family" in path else "og-home.jpg"
     rob = '<meta name="robots" content="noindex">' if noindex else ''
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{rob}
 <link rel="canonical" href="{url}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="https://plugins.trusterity.app/assets/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Trusterity"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plugins.trusterity.app/assets/{img}">
 <link rel="preload" href="/assets/gramercy.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "5cc403a9716e46b5a3f4fde3abe37200"}}'></script></head><body>"""
 
