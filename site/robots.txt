@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /go/
+Sitemap: https://plugins.trusterity.app/sitemap.xml
