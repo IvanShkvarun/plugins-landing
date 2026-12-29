@@ -59,6 +59,13 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
 var t=b.parentNode.querySelector('q').textContent;
 function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,ok)}else{ok()}})});
+(function(){var src='';try{var u=new URLSearchParams(location.search).get('utm_source')||'';
+var r=document.referrer||'';
+if(/^(meta|facebook|fb|instagram|ig)$/i.test(u)||/facebook[.]|instagram[.]/i.test(r))src='meta';
+else if(/^google$/i.test(u)||/google[.]/i.test(r))src='google';
+else if(u||r&&r.indexOf(location.host)<0)src='other';
+if(src)sessionStorage.setItem('plgsrc',src);else src=sessionStorage.getItem('plgsrc')||'';}catch(e){}
+if(!src)return;document.querySelectorAll('a[href="/go/finance/"],a[href="/go/family/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href')+src+'/')});})();
 </script>"""
 
 def head(title, desc, path, noindex=False):
@@ -164,6 +171,10 @@ def go(slug, dest, name):
 <script>setTimeout(function(){{location.replace({dest!r})}},900);</script></body></html>"""
     os.makedirs(f"{OUT}/go/{slug}", exist_ok=True)
     open(f"{OUT}/go/{slug}/index.html", "w").write(s)
+    # per-source copies (/go/<slug>/<src>/) so Cloudflare shows install clicks by ad channel
+    for src in ("google", "meta", "other"):
+        os.makedirs(f"{OUT}/go/{slug}/{src}", exist_ok=True)
+        open(f"{OUT}/go/{slug}/{src}/index.html", "w").write(s)
 go("finance", FIN, "Scam-Free Finance")
 go("family", FAM, "Scam-Free Family")
 

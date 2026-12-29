@@ -24,4 +24,11 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
 var t=b.parentNode.querySelector('q').textContent;
 function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,ok)}else{ok()}})});
+(function(){var src='';try{var u=new URLSearchParams(location.search).get('utm_source')||'';
+var r=document.referrer||'';
+if(/^(meta|facebook|fb|instagram|ig)$/i.test(u)||/facebook[.]|instagram[.]/i.test(r))src='meta';
+else if(/^google$/i.test(u)||/google[.]/i.test(r))src='google';
+else if(u||r&&r.indexOf(location.host)<0)src='other';
+if(src)sessionStorage.setItem('plgsrc',src);else src=sessionStorage.getItem('plgsrc')||'';}catch(e){}
+if(!src)return;document.querySelectorAll('a[href="/go/finance/"],a[href="/go/family/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href')+src+'/')});})();
 </script></body></html>
