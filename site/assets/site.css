@@ -46,3 +46,10 @@ footer{padding:40px 0 56px;font-size:14px;color:#555}footer .links a{margin-righ
 .pick a{text-decoration:none;background:#fff;border:1px solid #e8e8e8;border-radius:26px;padding:30px;display:block}
 .pick a:hover{border-color:#000}.pick h3{font-family:Gramercy,Georgia,serif;font-weight:500;font-size:32px;margin:6px 0 10px}
 .pick p{color:#333;margin:0 0 16px}.pick .go{font-weight:600}
+.msg{max-width:440px;margin:4px 0 30px;background:#fff;border:1px solid #e6e6e6;border-radius:22px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.06);position:relative}
+.msg .from{font-size:13px;color:#666;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.msg .sub{font-weight:700;margin-bottom:6px}
+.msg .bub{background:#f1f1f1;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:16px;line-height:1.45}
+.msg .bub+.bub{margin-top:8px}
+.msg .flag{position:absolute;top:-12px;right:16px;background:#FF773D;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.hero .btn{font-size:18px;padding:18px 30px}

@@ -52,6 +52,13 @@ footer{padding:40px 0 56px;font-size:14px;color:#555}footer .links a{margin-righ
 .pick a{text-decoration:none;background:#fff;border:1px solid #e8e8e8;border-radius:26px;padding:30px;display:block}
 .pick a:hover{border-color:#000}.pick h3{font-family:Gramercy,Georgia,serif;font-weight:500;font-size:32px;margin:6px 0 10px}
 .pick p{color:#333;margin:0 0 16px}.pick .go{font-weight:600}
+.msg{max-width:440px;margin:4px 0 30px;background:#fff;border:1px solid #e6e6e6;border-radius:22px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.06);position:relative}
+.msg .from{font-size:13px;color:#666;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.msg .sub{font-weight:700;margin-bottom:6px}
+.msg .bub{background:#f1f1f1;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:16px;line-height:1.45}
+.msg .bub+.bub{margin-top:8px}
+.msg .flag{position:absolute;top:-12px;right:16px;background:#FF773D;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.hero .btn{font-size:18px;padding:18px 30px}
 """
 
 JS = """<script>
@@ -85,12 +92,12 @@ HEADER = """<header><div class="w"><a href="/"><img src="/assets/logo.svg" alt="
 <nav><a href="/finance/">For finance teams</a><a href="/family/">For families</a></nav></div></header>"""
 
 def footer():
-    return f"""<footer><div class="w"><p>Free and open source, made by <a href="https://trusterity.io/?{U}">Trusterity</a>. Claude is a product of Anthropic; these plugins are made by Trusterity.</p>
-<p class="links"><a href="https://trusterity.io/privacy-policy?{U}">Privacy</a><a href="https://trusterity.io/terms-of-service?{U}">Terms</a><a href="https://github.com/IvanShkvarun">GitHub</a></p></div></footer>{JS}</body></html>"""
+    return f"""<footer><div class="w"><p>Free, made by <a href="https://trusterity.io/?{U}">Trusterity</a>. Claude is a product of Anthropic; these plugins are made by Trusterity.</p>
+<p class="links"><a href="https://trusterity.io/privacy-policy?{U}">Privacy</a><a href="https://trusterity.io/terms-of-service?{U}">Terms</a><a href="https://trusterity.io/t-frame?utm_source=plugins-trusterity-app&utm_medium=footer">T-Frame for Chrome</a></p></div></footer>{JS}</body></html>"""
 
 def card(tag, title, text, prompt):
     return f"""<div class="card"><div class="tag">{tag}</div><h3>{title}</h3><p>{text}</p>
-<div class="prompt"><span>Try asking Claude</span><q>{html.escape(prompt)}</q><br><button class="copy" type="button">Copy</button></div></div>"""
+<div class="prompt"><span>Try asking Claude</span><q>{html.escape(prompt)}</q></div></div>"""
 
 def tframe(medium):
     return f"""<div class="tf"><img src="/assets/tframe.svg" alt="T-Frame"><p><b>Got a message you're not sure about?</b> T-Frame is our free Chrome extension: paste a suspicious message and see the warning signs before you reply.</p>
@@ -103,18 +110,15 @@ def steps(name):
 <div><b>Just ask</b>Start a new chat and ask in your own words, in your language. Claude picks the right guide.</div>
 </div></div></section>"""
 
-def page(slug, title, desc, kick, h1, lead, plugname, go, gh, cards, facts, extra, medium):
+def page(slug, title, desc, kick, h1, msg, lead, plugname, cards, medium):
     s = head(title, desc, f"/{slug}/") + HEADER
-    s += f"""<div class="hero"><div class="w"><span class="kick">{kick}</span><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="row"><a class="btn" href="/go/{slug}/">Get it in Claude &rarr;</a><a class="btn alt" href="{gh}">View on GitHub</a></div>
-<p class="note">Free. No sign-up. Open source. Works in Claude on the web, desktop and phone.</p><div class="grad"></div></div></div>"""
-    s += f"""<section><div class="w"><h2>Three guides inside {plugname}</h2><div class="cards">{''.join(cards)}</div></div></section>"""
-    s += steps(plugname)
-    s += f"""<section><div class="w"><div class="facts">{''.join(f'<div><b>{a}</b>{b}</div>' for a,b in facts)}</div></div></section>"""
-    s += extra
-    s += f"""<section><div class="w"><div class="cta"><h2>Make {plugname} part of your Claude</h2><p>One click to add it. Then ask Claude whenever something feels off.</p>
-<div class="row"><a class="btn" href="/go/{slug}/">Get it in Claude &rarr;</a><a class="btn alt" href="{gh}">Read the code</a></div></div></div></section>"""
-    s += f"""<section><div class="w">{tframe(medium)}</div></section>""" + footer()
+    s += f"""<div class="hero"><div class="w"><span class="kick">{kick}</span><h1>{h1}</h1>{msg}<p class="lead">{lead}</p>
+<div class="row"><a class="btn" href="/go/{slug}/">Get it free in Claude &rarr;</a></div>
+<p class="note">Free. Opens in Claude: sign in with your Claude account and add it in one tap.</p><div class="grad"></div></div></div>"""
+    s += f"""<section><div class="w"><h2>What Claude does with it</h2><div class="cards">{''.join(cards)}</div></div></section>"""
+    s += f"""<section><div class="w"><div class="cta"><h2>Next time something feels off, ask Claude first.</h2><p>{plugname} is free. Add it once, then just ask in your own words, in any language.</p>
+<div class="row"><a class="btn" href="/go/{slug}/">Get it free in Claude &rarr;</a></div></div></div></section>"""
+    s += footer()
     os.makedirs(f"{OUT}/{slug}", exist_ok=True)
     open(f"{OUT}/{slug}/index.html", "w").write(s)
 
@@ -123,32 +127,26 @@ fin_cards = [
  card("After a breach", "Breach: what next?", "A supplier, a hotel, a shop or your bank had a data breach. Learn what leaked, which scam messages usually follow, and what to do now, with sources.", "Our booking software supplier was breached. What should we tell our customers?"),
  card("Staff quiz", "Scam quiz for your team", "A short scam-awareness quiz tailored to the role: finance, HR, sales, support. Play it in the chat or get it written out to share with the team.", "Test my finance team with 5 questions on payment fraud."),
 ]
-fin_facts = [("No sign-up","Nothing to register, no account with us."),("Open source","Every instruction is public on GitHub."),("Any language","Ask in English, Dutch, German or your own language."),("Clear next steps","Stop, check, call back: always on a number you already had.")]
-fin_extra = f"""<section><div class="w"><div class="tf"><p><b>Worried about your company's brand being used in scams?</b> Get a free Fraud Exposure Snapshot: lookalike domains, fake pages and the scams aimed at your customers and staff.</p>
-<a class="btn" href="https://trusterity.io/fraud-exposure-snapshot?utm_source=plugins-trusterity-app&utm_medium=finance">Get the free snapshot</a></div></div></section>"""
+fin_msg = """<div class="msg"><span class="flag">Scam</span><div class="from"><span>From: Accounts team &lt;new address&gt;</span><span>09:12</span></div>
+<div class="sub">Updated bank details: please pay today</div><div class="bub">Hi, our bank account has changed. Please send this week's payment of €18,400 to the new account below. It's urgent, your CFO has already approved it.</div></div>"""
 page("finance", "Scam-Free Finance for Claude: check invoices and payment requests before you pay",
  "Free Claude plugin by Trusterity: check invoices and bank-change emails, see what a data breach means for you, and quiz your team on scams.",
- "Free plugin for Claude", "Stop fake invoices before you pay them.",
- "Scam-Free Finance turns Claude into a fraud check for finance teams and small businesses: invoices, bank-change requests, CEO messages and data breaches.",
- "Scam-Free Finance", "/go/finance/", "https://github.com/IvanShkvarun/scam-free-finance", fin_cards, fin_facts, fin_extra, "finance")
+ "Free plugin for Claude", "Would your team pay this invoice?", fin_msg,
+ "One changed bank detail is all it takes. Scam-Free Finance makes Claude a second pair of eyes: paste the invoice or email and see the red flags and how to check it, before anyone pays.",
+ "Scam-Free Finance", fin_cards, "finance")
 
 fam_cards = [
  card("Family plan", "A family plan in 10 minutes", "Agree a call-back rule and a family safe phrase against \"Hi Mum, new number\" texts and voice-clone calls. Get a card to print and stick on the fridge.", "How do I protect my parents from phone and WhatsApp scams?"),
  card("After a scam", "What to do after a scam", "Paid a fake shop, shared a bank code, sent crypto? Get the steps in the right order for your country, and avoid the \"recovery\" scams that follow.", "I sent 400 euros to a fake online shop. What do I do now?"),
  card("Quiz", "Scam or legit? A quick game", "Realistic texts, emails and calls, one at a time. Play alone, with an older relative, or with your kids, and learn the signs together.", "Make a scam quiz for my mum, she's 72."),
 ]
-fam_facts = [("No sign-up","Nothing to register, no account with us."),("Kind, not scary","Plain words, no blame. It's never your fault."),("Any language","Ask in English, Dutch, German or your own language."),("Real next steps","Who to call first, where to report, what to keep.")]
-fam_extra = f"""<section><div class="w"><h2>Free tools that go with it</h2><div class="more">
-<a href="https://familysafeword.org/?{U}"><b>Family Safe Word</b><span>Make a safe phrase for your family.</span></a>
-<a href="https://callmefirst.org/?{U}"><b>Call Me First</b><span>The call-back rule, explained for parents.</span></a>
-<a href="https://howtoreportascam.com/?{U}"><b>How to report a scam</b><span>Where to report, by country.</span></a>
-<a href="https://scamsimulator.org/?{U}"><b>Scam Simulator</b><span>Play the scammer and learn the tricks.</span></a>
-</div></div></section>"""
+fam_msg = """<div class="msg"><span class="flag">Scam</span><div class="from"><span>Unknown number</span><span>21:47</span></div>
+<div class="bub">Hi Mum, it's me. Dropped my phone, this is my new number 🙈</div><div class="bub">Can you help me pay a bill today? I'll pay you back tomorrow. Please don't call, the mic is broken x</div></div>"""
 page("family", "Scam-Free Family for Claude: protect your parents and kids from scams",
  "Free Claude plugin by Trusterity: a family plan against phone and WhatsApp scams, what to do after a scam, and a scam-or-legit game.",
- "Free plugin for Claude", "Keep your family one step ahead of scammers.",
- "Scam-Free Family helps you set up a family safe phrase, know what to do after a scam, and practise spotting fakes together, right in Claude.",
- "Scam-Free Family", "/go/family/", "https://github.com/IvanShkvarun/scam-free-family", fam_cards, fam_facts, fam_extra, "family")
+ "Free plugin for Claude", "Would your parents reply to this?", fam_msg,
+ "Scammers pretend to be you. Scam-Free Family helps your family agree a safe phrase and a call-back rule, know what to do in the first hour after a scam, and practise spotting fakes together, right in Claude.",
+ "Scam-Free Family", fam_cards, "family")
 
 # home
 s = head("Free Claude plugins against scams | Trusterity", "Two free Claude plugins by Trusterity: Scam-Free Finance for businesses and Scam-Free Family for families.", "/") + HEADER
